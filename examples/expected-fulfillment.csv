@@ -1,0 +1,5 @@
+demo_order,demo_sku,demo_units,demo_item,demo_recipient,demo_address,demo_address_extra,demo_city,demo_postal_code,demo_country
+#DEMO-001,DEMO-CUP,2,"모형 컵, 파랑",Sample Recipient A,"10 Example Lane, Demo Block","Suite ""A""",Example City,00123,United States
+#DEMO-001,DEMO-CUP,2,"모형 컵, 파랑",Sample Recipient A,"10 Example Lane, Demo Block","Suite ""A""",Example City,00123,United States
+#DEMO-001,DEMO-CARD,1,Demo postcard,Sample Recipient A,"10 Example Lane, Demo Block","Suite ""A""",Example City,00123,United States
+#DEMO-002,DEMO-CARD,1,Demo postcard,Sample Recipient B,20 Fictional Lane,,Example City,00456,United States

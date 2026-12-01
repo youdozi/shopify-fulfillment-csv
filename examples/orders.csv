@@ -1,0 +1,5 @@
+Name,Id,Lineitem quantity,Lineitem name,Lineitem SKU,Shipping Name,Shipping Address1,Shipping Address2,Shipping City,Shipping Zip,Shipping Country
+#DEMO-001,900000001,2,"모형 컵, 파랑",DEMO-CUP,Sample Recipient A,"10 Example Lane, Demo Block","Suite ""A""",Example City,00123,United States
+#DEMO-001,,2,"모형 컵, 파랑",DEMO-CUP,,,,,,
+,,1,Demo postcard,DEMO-CARD,,,,,,
+#DEMO-002,900000002,1,Demo postcard,DEMO-CARD,Sample Recipient B,20 Fictional Lane,,Example City,00456,United States
