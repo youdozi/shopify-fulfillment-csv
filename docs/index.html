@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Shopify Fulfillment CSV</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./converter.js"></script>
+  <script defer src="./sample.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Shopify Fulfillment CSV</h1>
+      <p>Turn a Shopify Orders export into a CSV with one row per line item and the columns your destination expects.</p>
+      <p class="privacy">Your files stay in this browser.</p>
+    </header>
+
+    <noscript><p>Enable JavaScript in your browser to convert a CSV on this page.</p></noscript>
+    <form id="workflow" hidden>
+      <section class="step" aria-labelledby="orders-heading">
+        <h2 id="orders-heading"><span aria-hidden="true">1</span> Choose an orders CSV</h2>
+        <div class="file-layout">
+          <div>
+            <p id="orders-help">Use a UTF-8 CSV from Shopify Orders. Keep all rows for each order together in export order.</p>
+            <div class="actions">
+              <button type="button" id="choose-orders" aria-describedby="orders-help">Choose orders CSV</button>
+              <input type="file" id="orders-file" accept=".csv,text/csv" hidden aria-label="Shopify Orders CSV">
+            </div>
+            <p id="orders-status" class="file-status" role="status">No CSV selected.</p>
+          </div>
+          <aside class="sample">
+            <h3>Try a synthetic sample</h3>
+            <p>Convert four fictional items in two orders using the example layout.</p>
+            <button type="button" id="use-sample">Run sample</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="mapping-heading">
+        <h2 id="mapping-heading"><span aria-hidden="true">2</span> Choose an output layout</h2>
+        <fieldset class="layout-choices">
+          <legend class="sr-only">Output layout</legend>
+          <label class="layout-option">
+            <input type="radio" name="layout" value="example" checked>
+            <span>
+              <strong>Example mapping</strong>
+              <small>Fictional demo headers for trying the converter.</small>
+            </span>
+          </label>
+          <label class="layout-option">
+            <input type="radio" name="layout" value="custom">
+            <span>
+              <strong>Custom mapping</strong>
+              <small>Match the column names and order your destination asks for.</small>
+            </span>
+          </label>
+        </fieldset>
+        <p id="example-help" class="layout-help">Choose Custom mapping if you have a carrier or warehouse template.</p>
+        <div id="custom-editor" hidden>
+          <p>Open your destination’s CSV template. Add its headers below in the same order, then choose the Shopify field to copy into each column.</p>
+          <div class="actions">
+            <button type="button" id="import-mapping">Open mapping JSON</button>
+            <input type="file" id="mapping-file" accept=".json,application/json" hidden aria-label="Mapping JSON">
+            <p id="mapping-status" class="file-status" role="status"></p>
+          </div>
+          <div id="mapping-columns"></div>
+          <button type="button" id="add-column">Add output column</button>
+        </div>
+      </section>
+
+      <section class="step result" aria-labelledby="result-heading">
+        <h2 id="result-heading"><span aria-hidden="true">3</span> Validate and download</h2>
+        <p>Check which items are ready to ship in Shopify and review the output against your destination’s import rules. This page only creates a CSV.</p>
+        <div class="actions">
+          <button type="submit" id="validate" class="primary" disabled>Validate CSV</button>
+          <a id="download" class="primary" download="fulfillment.csv" hidden>Download CSV</a>
+          <button type="button" id="clear-workflow" class="quiet">Clear all</button>
+        </div>
+        <div class="feedback" role="status" aria-atomic="true">
+          <p id="result"></p>
+          <p id="result-detail"></p>
+        </div>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
