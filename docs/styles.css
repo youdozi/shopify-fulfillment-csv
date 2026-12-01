@@ -102,6 +102,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--blue); margin:
 
 .result { background: #f7f9fc; border-radius: 0 0 .5rem .5rem; }
 .result > p { max-width: 65ch; }
+.guide { margin-block-start: 2rem; max-width: 65ch; }
+.guide h3, .guide p:last-child { margin-block-start: 1rem; }
+.guide p { margin-block-start: .25rem; }
+.guide a { color: var(--blue); }
 .feedback:has(#result:not(:empty)) {
   margin-block-start: .9rem;
   border-inline-start: 3px solid currentColor;
