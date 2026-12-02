@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>Preparing a Shopify Fulfillment CSV</title>
+  <meta name="description" content="Export a batch of Shopify orders, map the fields to your shipping partner’s template, and check the file before importing it.">
+  <link rel="canonical" href="https://youdozi.github.io/shopify-fulfillment-csv/guide/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Preparing a Shopify fulfillment CSV</h1>
+      <p>Use this guide to prepare one shipping batch for a carrier or warehouse that accepts CSV imports.</p>
+      <p><a href="../">Open the CSV converter</a></p>
+    </header>
+
+    <article class="guide">
+      <h2>Export the orders in your batch</h2>
+      <p>In Shopify admin, open <strong>Orders</strong>, filter to the orders you’re preparing, and select their checkboxes. Choose <strong>Export</strong>, select the selected-orders option and a CSV format, then choose <strong>Export orders</strong>. Use the UTF-8 orders file. The transaction-history export contains payment records and uses a different layout.</p>
+      <p>Shopify places additional items from an order on separate rows and can leave order-level fields blank on those rows. Keep the first row of each order and its following item rows together in their original order. <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">Shopify’s orders export instructions and column list</a></p>
+
+      <h2>Check what is ready to ship</h2>
+      <p>Open each order in Shopify and check the items, remaining quantities, and assigned fulfillment location. Review holds, cancellations, refunds, items that don’t require shipping, and items already sent. An order marked Unfulfilled can still contain a fulfillment on hold. For split or partial shipments, reconcile the batch with the exact items and quantities your partner should ship.</p>
+      <p>The converter maps every input item row and copies the exported quantity. Review the partner file for duplicates and quantities already shipped, especially if you regenerate the same batch. <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment">Shopify’s instructions for individual and partial fulfillments</a> · <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/holding-fulfillments">Shopify’s guide to fulfillment holds</a></p>
+
+      <h2>Map the partner’s columns</h2>
+      <p>Start with the partner’s current import template. In the converter, choose <strong>Custom mapping</strong> and add the destination headers in template order. These four fictional headers illustrate how to choose a Shopify source for each destination column.</p>
+      <table class="guide-table">
+        <thead><tr><th scope="col">Partner header</th><th scope="col">Shopify source</th></tr></thead>
+        <tbody>
+          <tr><td>OrderRef</td><td>Name</td></tr>
+          <tr><td>ProductCode</td><td>Lineitem SKU</td></tr>
+          <tr><td>Units</td><td>Lineitem quantity</td></tr>
+          <tr><td>ShipPostalCode</td><td>Shipping Zip</td></tr>
+        </tbody>
+      </table>
+      <p>Mark a column required if the partner rejects blanks. Optional columns still need their source header in the Shopify export. Confirm any required codes or identifiers that need to come from another source.</p>
+
+      <h2>Validate the partner file</h2>
+      <p>Choose <strong>Validate CSV</strong>, then <strong>Download CSV</strong>. Review the downloaded file against the partner’s rules for header order, required values, address and country formats, and quantity. Check one multi-item order against Shopify and total the units by SKU for the batch. If your partner offers an import preview or test mode, use it to check the recognized columns and rejected rows before submitting a live batch.</p>
+      <p>When inspecting an unfamiliar CSV in a spreadsheet, import the fields as text to preserve leading zeros and avoid evaluating cells as formulas.</p>
+
+      <h2>Protect customer data</h2>
+      <p>Shopify exports and converted files can contain names, addresses, and phone numbers. Include only the fields the partner needs, use its approved transfer channel, and keep files out of shared links and version control. The converter reads the CSV and mapping locally in your browser. This guide has no upload fields.</p>
+      <p><a href="../privacy/">Read the privacy policy</a>.</p>
+    </article>
+  </main>
+</body>
+</html>
