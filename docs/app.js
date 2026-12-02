@@ -89,12 +89,24 @@
     updateRows();
   }
 
+  function readHeader(header) {
+    const original = originalHeaders.get(header);
+    const value = header.value;
+    if (original === undefined) return value;
+    if (value === original.replace(/\r\n?/g, "\n")) return original;
+
+    const breaks = original.match(/\r\n?|\n/g);
+    if (breaks?.every((lineBreak) => lineBreak === breaks[0])) {
+      return value.replaceAll("\n", breaks[0]);
+    }
+    return value;
+  }
+
   function getMapping() {
     if (!custom.checked) return sample.mapping;
     return [...columns.children].map((row) => {
-      const header = row.querySelector("textarea");
       return {
-        column: originalHeaders.get(header) ?? header.value,
+        column: readHeader(row.querySelector("textarea")),
         source: row.querySelector("select").value,
         required: row.querySelector("input").checked,
       };
@@ -121,6 +133,7 @@
     invalidate();
     const version = conversionVersion;
     const file = selection;
+    const usingExample = !custom.checked;
     const mapping = getMapping();
     validate.textContent = "Validating…";
     validate.disabled = true;
@@ -132,13 +145,16 @@
       const output = fulfillmentCsv.convert(csv, mapping);
       outputUrl = URL.createObjectURL(new Blob([output.csv], { type: "text/csv;charset=utf-8" }));
       download.href = outputUrl;
-      download.download = file === sample ? "sample-fulfillment.csv" : "fulfillment.csv";
+      download.download = file === sample ? "sample-fulfillment.csv" :
+        usingExample ? "example-fulfillment.csv" : "fulfillment.csv";
       download.hidden = false;
       validate.classList.remove("primary");
       const items = `${output.items} line ${output.items === 1 ? "item" : "items"}`;
       const orderCount = `${output.orders} ${output.orders === 1 ? "order" : "orders"}`;
-      showResult("success", `${file === sample ? "Synthetic sample" : "CSV"} ready to download.`,
-        `${items} across ${orderCount}.`);
+      const inputName = file === sample ? "Synthetic sample" : file.name;
+      const layout = usingExample ? "Example mapping" : "Custom mapping";
+      showResult("success", "CSV format checks passed.",
+        `${inputName} · ${layout}. ${items} across ${orderCount}.`);
     } catch (error) {
       if (version !== conversionVersion) return;
       const message = error instanceof fulfillmentCsv.ConversionError ? error.message : "Could not convert the file.";
@@ -159,7 +175,7 @@
     if (!orders.files.length) return;
     selection = orders.files[0];
     orders.value = "";
-    get("orders-status").textContent = "Orders CSV selected.";
+    get("orders-status").textContent = `Selected CSV: ${selection.name}`;
     invalidate();
   });
   get("use-sample").addEventListener("click", () => {
@@ -180,7 +196,7 @@
     const version = ++importVersion;
     importState = "reading";
     mappingStatus.textContent = "Reading mapping…";
-    invalidate();
+    if (custom.checked) invalidate();
     try {
       const text = await readUtf8(file, "Choose a readable mapping file saved as UTF-8.");
       if (version !== importVersion) return;
@@ -194,12 +210,9 @@
       const message = error instanceof fulfillmentCsv.ConversionError ? error.message : "Choose a valid mapping JSON file.";
       mappingStatus.textContent = `${message} Open a corrected file or edit the columns below.`;
     }
-    invalidate();
+    if (custom.checked) invalidate();
   });
-  columns.addEventListener("input", (event) => {
-    originalHeaders.delete(event.target);
-    editMapping();
-  });
+  columns.addEventListener("input", editMapping);
   get("add-column").addEventListener("click", () => {
     const header = addColumn(firstColumn);
     updateRows();

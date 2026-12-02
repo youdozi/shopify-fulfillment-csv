@@ -39,6 +39,10 @@ def load_mapping(path):
         header, source, required = column["column"], column["source"], column["required"]
         if not isinstance(header, str) or not header.strip() or header in headers:
             raise ConversionError(f"mapping entry {number}: expected a nonblank, unique column name")
+        try:
+            header.encode("utf-8")
+        except UnicodeEncodeError as error:
+            raise ConversionError(f"Mapping column {number} needs a valid Unicode output header.") from error
         if not isinstance(source, str) or source not in ORDER_FIELDS | LINE_FIELDS:
             raise ConversionError(f"mapping entry {number}: unsupported Shopify source column")
         if not isinstance(required, bool):

@@ -40,7 +40,7 @@
         <h2 id="orders-heading"><span aria-hidden="true">1</span> Choose an orders CSV</h2>
         <div class="file-layout">
           <div>
-            <p id="orders-help">Use a UTF-8 CSV from Shopify Orders. Keep all rows for each order together in export order.</p>
+            <p id="orders-help">Follow Shopify’s guide to <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders#export-orders">filter and export selected orders</a> as a UTF-8 CSV. Keep all rows for each order together in export order.</p>
             <div class="actions">
               <button type="button" id="choose-orders" aria-describedby="orders-help">Choose orders CSV</button>
               <input type="file" id="orders-file" accept=".csv,text/csv" hidden aria-label="Shopify Orders CSV">
@@ -89,10 +89,10 @@
 
       <section class="step result" aria-labelledby="result-heading">
         <h2 id="result-heading"><span aria-hidden="true">3</span> Validate and download</h2>
-        <p>Check which items are ready to ship in Shopify and review the output against your destination’s import rules. This page only creates a CSV.</p>
+        <p id="download-help">Validation checks the CSV format only. Before using the download, confirm the eligible items and remaining quantities in Shopify and review your destination’s import rules.</p>
         <div class="actions">
           <button type="submit" id="validate" class="primary" disabled>Validate CSV</button>
-          <a id="download" class="primary" download="fulfillment.csv" hidden>Download CSV</a>
+          <a id="download" class="primary" download="fulfillment.csv" aria-describedby="download-help" hidden>Download CSV</a>
           <button type="button" id="clear-workflow" class="quiet">Clear all</button>
         </div>
         <div class="feedback" role="status" aria-atomic="true">
