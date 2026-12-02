@@ -32,7 +32,9 @@ function compare(t, csv, layout = mapping) {
   }
   assert.equal(cli.status, 1, cli.stderr);
   assert.equal(fs.existsSync(output), false);
-  assert.throws(() => browser.fulfillmentCsv.convert(csv, layout), { message: cli.stderr.trimEnd() });
+  const message = cli.stderr.trimEnd();
+  assert.throws(() => browser.fulfillmentCsv.convert(csv, layout), { message });
+  return message;
 }
 
 test("synthetic sample matches the maintained fixtures and CLI byte for byte", (t) => {
@@ -46,6 +48,16 @@ test("synthetic sample matches the maintained fixtures and CLI byte for byte", (
 });
 
 const custom = [{ column: "Warehouse SKU", source: "Lineitem SKU", required: false }];
+test("mapping headers agree on invalid surrogates and valid supplementary characters", (t) => {
+  for (const surrogate of ["\ud800", "\udc00"]) {
+    assert.equal(compare(t, example, [
+      ...custom, { column: `Private marker ${surrogate}`, source: "Name", required: true },
+    ]), "Mapping column 2 needs a valid Unicode output header.");
+  }
+  const result = compare(t, example, [{ column: "📦", source: "Name", required: true }]);
+  assert.match(result.csv, /^📦\r\n/);
+});
+
 test("custom layouts preserve text, quoting, blank optional fields and physical newlines", (t) => {
   compare(t, 'Name,Lineitem quantity,Lineitem SKU\rA,00042,"first\r\n""second"""\r,1,\rB,9007199254740993,00004', [
     ...custom, { column: "Units", source: "Lineitem quantity", required: true },
