@@ -105,7 +105,18 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--blue); margin:
 .guide { margin-block-start: 2rem; max-width: 65ch; }
 .guide h3, .guide p:last-child { margin-block-start: 1rem; }
 .guide p { margin-block-start: .25rem; }
-#orders-help a, .guide a { color: var(--blue); }
+#orders-help a, .guide a, .intro a { color: var(--blue); }
+article.guide > h2:not(:first-child) { margin-block-start: 1.75rem; }
+.guide-table { border-collapse: collapse; width: 100%; margin-block: .75rem; }
+.guide-table th, .guide-table td {
+  text-align: start;
+  padding: .4rem .5rem;
+  border-block-end: 1px solid var(--line);
+}
+.guide-ad:has(.adsbygoogle[data-ad-status="filled"]) { margin-block: 2.5rem; }
+.guide-ad p { display: none; font-size: .8rem; }
+.guide-ad:has(.adsbygoogle[data-ad-status="filled"]) p { display: block; }
+.guide-ad .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .feedback:has(#result:not(:empty)) {
   margin-block-start: .9rem;
   border-inline-start: 3px solid currentColor;
