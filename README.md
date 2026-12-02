@@ -1,6 +1,8 @@
 # Shopify Fulfillment CSV
 
-Convert a Shopify Orders CSV export into a custom CSV layout with one output row per line item. The CLI runs locally with Python 3.10 or later and uses the standard library. It needs no Shopify credentials or network connection.
+Convert a Shopify Orders CSV export into a custom CSV layout with one output row per line item. [Open the browser converter](https://youdozi.github.io/shopify-fulfillment-csv/) to try the synthetic sample or convert your own file. The browser processes your files locally.
+
+The CLI runs locally with Python 3.10 or later and uses the standard library. It needs no Shopify credentials or network connection.
 
 Verify in Shopify which orders and items are ready to ship before preparing the input. Review the converted file against your destination's import rules before submitting it. The included layout and CSVs are fictional examples.
 

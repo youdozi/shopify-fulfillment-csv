@@ -4,7 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Shopify Fulfillment CSV</title>
+  <title>Shopify Orders CSV to Fulfillment CSV Converter</title>
+  <meta name="description" content="Convert a Shopify Orders CSV into a fulfillment CSV with custom columns and one row per line item. Your files stay in your browser.">
+  <link rel="canonical" href="https://youdozi.github.io/shopify-fulfillment-csv/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shopify Orders CSV to Fulfillment CSV Converter">
+  <meta property="og:description" content="Convert a Shopify Orders CSV into a fulfillment CSV with custom columns and one row per line item. Your files stay in your browser.">
+  <meta property="og:url" content="https://youdozi.github.io/shopify-fulfillment-csv/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Shopify Fulfillment CSV",
+      "url": "https://youdozi.github.io/shopify-fulfillment-csv/",
+      "description": "Convert a Shopify Orders CSV into a fulfillment CSV with custom columns and one row per line item. Your files stay in your browser.",
+      "browserRequirements": "Requires JavaScript"
+    }
+  </script>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./converter.js"></script>
   <script defer src="./sample.js"></script>
@@ -14,7 +30,7 @@
   <main>
     <header class="intro">
       <h1>Shopify Fulfillment CSV</h1>
-      <p>Turn a Shopify Orders export into a CSV with one row per line item and the columns your destination expects.</p>
+      <p>Convert a Shopify Orders CSV into a fulfillment CSV with custom columns and one row per line item.</p>
       <p class="privacy">Your files stay in this browser.</p>
     </header>
 
@@ -85,6 +101,27 @@
         </div>
       </section>
     </form>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Using the converter</h2>
+
+      <h3>Which Shopify CSV should I use?</h3>
+      <p>Use a UTF-8 CSV from the <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">Shopify Orders export</a>. Keep each order’s line items together and in export order. Transaction history exports use a different format.</p>
+
+      <h3>How do I match my carrier or warehouse template?</h3>
+      <p>Choose <strong>Custom mapping</strong>, enter the template’s headers in order, and pick the Shopify field for each column. You can also open a mapping JSON file. Select <strong>Validate CSV</strong>, then <strong>Download CSV</strong> when the file is ready.</p>
+
+      <h3>Can I try it without using my own file?</h3>
+      <p>Yes. <strong>Run sample</strong> converts two fictional orders into four line-item rows using the example layout. The demo headers are for testing.</p>
+
+      <h3>Where are my files processed?</h3>
+      <p>The browser reads your orders CSV and mapping JSON and creates the download locally. The converter uploads neither file.</p>
+
+      <h3>What should I check before using the output?</h3>
+      <p>If your carrier or warehouse accepts CSV imports, check that the available Shopify fields cover its template. Confirm in Shopify which items and quantities are ready to ship, then review the CSV against your destination’s import rules. The converter cannot determine shipping eligibility, submit shipments, or mark orders as fulfilled.</p>
+
+      <p><a href="https://github.com/youdozi/shopify-fulfillment-csv">View the source code and Python CLI instructions on GitHub</a>.</p>
+    </section>
   </main>
 </body>
 </html>
